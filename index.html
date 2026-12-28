@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Student Registration System</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/students">Registered Students</a>
+        <a href="/about">About</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h2>Student Registration Form</h2>
+    <p>Fill in your details to register.</p>
+
+    <form action="/register" method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Registration Number</label>
+        <input type="text" name="reg_no" placeholder="Enter registration number" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Course</label>
+        <select name="course" required>
+            <option value="">Select your course</option>
+            <option value="B.Tech CSE">B.Tech CSE</option>
+            <option value="B.Tech AIML">B.Tech AIML</option>
+            <option value="B.Tech ECE">B.Tech ECE</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+        </select>
+
+        <button type="submit">Register Now</button>
+    </form>
+</main>
+
+<footer>
+    <p>Student Registration System | Flask Minor Project</p>
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Student Registration System</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/students">Registered Students</a>
+        <a href="/about">About</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    {% if success %}
+        <h2>Registration Successful!</h2>
+        <p>Your registration has been completed successfully.</p>
+
+        <h3>Student Details</h3>
+        <p>Name: {{ student.name }}</p>
+        <p>Registration Number: {{ student.reg_no }}</p>
+        <p>Email: {{ student.email }}</p>
+        <p>Course: {{ student.course }}</p>
+
+    {% else %}
+        <h2>Registration Failed</h2>
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <p><a href="/">Back to Home</a></p>
+
+</main>
+
+<footer>
+    <p>Student Registration System | Flask Minor Project</p>
+</footer>
+
+</body>
+</html>
+
